@@ -2,7 +2,7 @@
 
 首先了解一下 `TDesign` 中 `TNode` 的概念, [什么是TNode](https://github.com/Tencent/tdesign/wiki/%E4%BB%80%E4%B9%88%E6%98%AF-TNode)。在 `TDesign` 中, 与 `TNode` 相关的是 `renderTNodeJSX`，在 `compositionAPI` 改造过程中增加了 `useTNodeJSX`。
 
-### renderTNodeJSX
+## renderTNodeJSX
 
 该函数在 `optionsAPI` 中使用，与组件相关的上下文会存在于 `this` 对象。函数参数需要传入 `this`，破坏代码的优雅性。
 
@@ -45,7 +45,7 @@ const renderTNodeJSX = (instance: ComponentPublicInstance, name: string, options
 };
 ```
 
-### useTNodeJSX
+## useTNodeJSX
 
 本质上这是一个 `utils`, 不是传统意义上的 `hook`。
 
