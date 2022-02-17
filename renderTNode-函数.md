@@ -89,10 +89,36 @@ const useTNodeJSX = (name: string, options?: OptionsType) => {
 
 ```js
 import { renderTNodeJSX } form '../utils/render-tnode';
-export const useTNodeJSX = () => {
+const useTNodeJSX = () => {
   const instance = getCurrentInstance();
   return function (name: string, options?: OptionsType) {
-    return renderTNodeJSX(instance, name, options);
+    // assemble params && defaultNode
+    const params = getParams(options);
+    const defaultNode = getDefaultNode(options);
+
+    // 处理 props 类型的Node
+    let propsNode;
+    if (Object.keys(instance.props).includes(name)) {
+      propsNode = instance.props[name];
+    }
+    const slotNode = instance.slots[name];
+
+    // 同名插槽和属性同时存在，则提醒用户只需要选择一种方式即可
+    if (slotNode && propsNode && propsNode !== true) {
+      log.warn('', `Both slots.${name} and props.${name} exist, props.${name} is preferred`);
+    }
+    // propsNode 为 false 不渲染
+    if (propsNode === false) return;
+    if (propsNode === true) {
+      return instance.slots[name]?.(params) || defaultNode;
+    }
+
+    // 同名 function props 和 slot 优先处理 function props
+    if (isFunction(propsNode)) return propsNode(h, params);
+    // props 为其他数据类型，只要不为空，则直接输出
+    if (!isEmpty(propsNode)) return propsNode;
+    // 兜底输出插槽内容
+    return instance.slots[name]?.(params) || defaultNode;
   };
 };
 ```
