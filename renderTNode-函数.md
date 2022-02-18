@@ -44,6 +44,13 @@ const renderTNodeJSX = (instance: ComponentPublicInstance, name: string, options
   return instance.slots[name]?.(params) || defaultNode;
 };
 ```
+### 使用
+
+```js
+render() {
+  renderTNodeJSX(this, 'name')
+}
+```
 
 ## useTNodeJSX
 
