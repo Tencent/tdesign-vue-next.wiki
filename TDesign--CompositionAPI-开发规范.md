@@ -21,8 +21,8 @@ defineComponent({
   },
   render() {
     <div>
-      this.renderTNode('TNodeName', options)
-      // 也可以使用
+      // 两种写法
+      this.renderTNode('TNodeName', options) 
       renderTNodeJSX(this, 'TNodeName', options)
       this.renderChild()
     </div>
