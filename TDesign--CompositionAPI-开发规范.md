@@ -46,12 +46,13 @@ defineComponent({
 // 用于实现 v-model
 const { value, modelValue } = toRefs(props)
 const [innerValue, setInnerValue] = useDefaultValue(
-  visible,
+  value,
+  modelValue,
   props.defaultValue,
   props.onChange,
-  'visible',
 );
 ```
+
 ```js
 // 用于实现 v-model:visible
 const { visible } = toRefs(props)
