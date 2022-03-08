@@ -22,9 +22,9 @@ defineComponent({
   render() {
     <div>
       // 两种写法
-      this.renderTNode('TNodeName', options) 
-      renderTNodeJSX(this, 'TNodeName', options)
-      this.renderChild()
+      {this.renderTNode('TNodeName', options)}
+      {renderTNodeJSX(this, 'TNodeName', options)}
+      {this.renderChild()}
     </div>
   }
 })
