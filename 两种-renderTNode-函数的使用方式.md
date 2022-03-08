@@ -46,9 +46,21 @@ const renderTNodeJSX = (instance: ComponentPublicInstance, name: string, options
 ### 使用
 
 ```js
-render() {
-  renderTNodeJSX(this, 'name')
-}
+import { renderTNodeJSX } from '../utils/render-tnode';
+
+defineComponent({
+  methods: {
+   renderChild() {
+     renderTNodeJSX(this, 'default')
+   }
+  },
+  render() {
+    <div>
+       {this.renderChild()}
+       {renderTNodeJSX(this, 'TNodeName', options)}
+    </div>
+  }
+})
 ```
 
 ## useTNodeJSX
@@ -130,18 +142,27 @@ const useTNodeJSX = () => {
 };
 ```
 
-使用方法
+### 使用
 
 ```js
+import { useTNodeJSX } from '../hooks/tnode';
+
 defineComponent({
   setup() {
-    const renderTNode = useTNodeJSX()
+    const renderTNode = useTNodeJSX();
+    const renderChild = () => {
+      return renderTNode('default')
+    }
     return {
-      renderTNode
+      renderTNode,
+      renderChild
     }
   },
   render() {
-    renderTNode('TNodeName', options)
+    <div>
+      {this.renderTNode('TNodeName', options)}
+      {this.renderChild()}
+    </div>
   }
 })
 ```
