@@ -41,6 +41,29 @@ defineComponent({
 
 逐渐放弃使用高阶函数 `mapProps`。实现 `v-model` 使用 `useVModel`, 实现 `v-model:xx` 使用 `useDefaultValue`
 
+
+```js
+// 用于实现 v-model
+const { value, modelValue } = toRefs(props)
+const [innerValue, setInnerValue] = useDefaultValue(
+  visible,
+  props.defaultValue,
+  props.onChange,
+  'visible',
+);
+```
+```js
+// 用于实现 v-model:visible
+const { visible } = toRefs(props)
+const [innerVisible, setInnerVisible] = useDefaultValue(
+  visible,
+  props.defaultVisible,
+  props.onVisibleChange,
+  'visible',
+);
+```
+
+
 ## 组件事件
 
 在 `TDesign vue` 中事件都会存在 `onXXX` 的 `props` 函数，可以通过 `props.onXXX` 的方法进行处理。
