@@ -1,3 +1,36 @@
+## TNode
+
+[TNode 介绍](https://github.com/Tencent/tdesign-vue-next/wiki/%E4%B8%A4%E7%A7%8D-renderTNode-%E5%87%BD%E6%95%B0%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F)
+
+为 `TNode` 的 `API` 中，需要使用 `useTNodeJSX` 得到渲染函数进行渲染，函数内会处理好 `props` `function props` 与插槽的关系。
+
+```js
+import { renderTNodeJSX } from '../utils/render-tnode';
+import { useTNodeJSX } from '../hooks/tnode';
+
+defineComponent({
+  setup() {
+    const renderTNode = useTNodeJSX();
+    const renderChild = () => {
+      return renderTNode('default')
+    }
+    return {
+      renderTNode,
+      renderChild
+    }
+  },
+  render() {
+    <div>
+      this.renderTNode('TNodeName', options)
+      // 也可以使用
+      renderTNodeJSX(this, 'TNodeName', options)
+      this.renderChild()
+    </div>
+  }
+})
+
+```
+
 ## 组件库配置
 
 统一使用 `useConfig`, `useConfig` 会导出 `global`, `classPrefix`, `t`。
