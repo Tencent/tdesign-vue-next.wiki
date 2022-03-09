@@ -1,3 +1,5 @@
+可以到 https://github.com/Tencent/tdesign-vue-next/discussions/84 进行讨论，这边做总结。
+
 ## 代码组织
 
 每个人的代码风格都是不同的，在认同 `CompositionAPI`理念的情况下。我们希望能够有较为标准的代码组织结构。让整体的代码保持一个大概的代码块风格，组件的维护会更加清晰，避免代码的堆积。
