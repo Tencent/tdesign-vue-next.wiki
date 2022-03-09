@@ -36,7 +36,7 @@ import FlowList from './flow-list';
 import SingleFile from './single-file';
 
 // hooks
-import { useConfig } from '../config-provider'; // 全局的config配置
+import { useConfig, usePrefixClass, useCommonClassName } from '../config-provider'; // 全局的config配置, classPrefix, commonClass
 import useVModel from '../hooks/useVModel'; // 语法糖与受控处理
 import { useLogicHook } from '../hook'; // 纯逻辑代码的hook，按逻辑区分，方便后续的维护
 
@@ -127,7 +127,21 @@ defineComponent({
 
 统一使用 `useConfig`, `useConfig` 会导出 `global`, `classPrefix`, `t`。
 
-`ConfigReceiverMixins` 会被逐渐替代。
+在很多情况下你可能只需要导出一个带prefix的类名，你可以使用 `usePrefixClass`。
+
+```js
+const COMPONENT_NAME = usePrefixClass('componentName');
+
+// 也可以只得到一个classPrefix
+const classPrefix = usePrefixClass();
+```
+
+`commonclass` 集合了一些公用的 `class`。分为 `SIZE` 和 `STATUS`。
+```js
+const { SIZE, STATUS } = useCommonClassName()
+```
+
+`ConfigReceiverMixins` 会被逐渐移出掉。
 
 ## 双向绑定语法糖，受控，非受控
 
