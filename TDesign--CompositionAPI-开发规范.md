@@ -141,7 +141,7 @@ const classPrefix = usePrefixClass();
 const { SIZE, STATUS } = useCommonClassName()
 ```
 
-`ConfigReceiverMixins` 会被逐渐移出掉。
+`ConfigReceiverMixins` 会被逐渐移除掉。
 
 ## 双向绑定语法糖，受控，非受控
 
