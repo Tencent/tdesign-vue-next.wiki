@@ -1,3 +1,93 @@
+## 代码组织
+
+我们希望能够有比较标准的代码组织结构。让整体库的代码保持一个大概的代码块风格，组件的维护会更加清晰，避免代码的堆积。
+
+### 合理的拆分
+以 `upload` 组件为例，代码块应该是分层设计的。第一步先进行合理的组件拆分，拆分的原则：
+
+1. 按表现类型拆分出子组件：`upload` 组件存在多种表现类型，因此会衍生出4个子组件：`Dragger`、`ImageCard`、`FlowList`、`SingleFile`
+2. 按不同的逻辑处理拆分出不同的hook与表现层挂钩：`useComponentsStatus`, `useImgPreview`, `useRemove`, `useDragger`, `useActions`。
+
+### 组件状态管理
+
+1. [双向绑定语法糖，受控，非受控](https://github.com/Tencent/tdesign-vue-next/wiki/TDesign--CompositionAPI-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83#%E5%8F%8C%E5%90%91%E7%BB%91%E5%AE%9A%E8%AF%AD%E6%B3%95%E7%B3%96%E5%8F%97%E6%8E%A7%E9%9D%9E%E5%8F%97%E6%8E%A7)
+2. 一个组件上下文，集中管理组件内置的状态。为什么？散落在各个代码块的内部变量难以维护。这样会很清晰的知道组件的内置状态存在哪些。
+
+### 其他注意事项
+
+1. 类似这种简短计算的代码必要性不是很强
+```js
+const isSingle = computed(() => props.theme === 'single')
+```
+2. [组件事件](https://github.com/Tencent/tdesign-vue-next/wiki/TDesign--CompositionAPI-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83#%E7%BB%84%E4%BB%B6%E4%BA%8B%E4%BB%B6)
+
+### 代码示例
+```js
+import { defineComponent } from 'vue';
+import { TdUploadProps } from './type'; // 标准的type文件
+import props from './props'; // 标准的props文件
+
+// 子组件
+import Dragger from './dragger';
+import ImageCard from './image';
+import FlowList from './flow-list';
+import SingleFile from './single-file';
+
+// hooks
+import { useConfig } from '../config-provider'; // 全局的config配置
+import useVModel from '../hooks/useVModel'; // 语法糖与受控处理
+import { useLogicHook } from '../hook'; // 纯逻辑代码的hook，按逻辑区分，方便后续的维护
+
+export default defineComponent({
+  name: "TUpload",
+  props,
+  setup(props: TdUploadProps) {
+    const { classPrefix: prefix, global } = useConfig('upload');
+
+    const { files, modelValue } = toRefs(props);
+    // `files` 的更新统一使用 `setUploadValue`
+    const [uploadValue, setUploadValue] = useVModel(
+      files,
+      modelValue,
+      props.defaultFiles || [],
+      props.onChange,
+    );
+
+    // 组件上下文，集中管理组件内置的状态
+    const uploadCtx: UploadCtxType = reactive({
+      uploadValue,
+      setUploadValue,
+      loadingFile: null, // 加载中的文件
+      toUploadFiles: [], // 等待上传的文件队列
+      errorMsg: '',
+    });
+
+    // PBEM 中 的prefix
+    const UPLOAD_NAME = computed(() => {
+      return `${prefix.value}-upload`;
+    });
+
+    // 逻辑层 `hook` 导出表现层需要的变量, 相关的effect函数。
+    const { logicVar, logicHandler } = useLogicHook(props, uploadCtx)
+    // 表现层render函数
+    const renderContent = () => {
+      <div onClick={logicHandler}>
+        {logicVar}
+      </div>
+    }
+
+    // 避免大量的return变量，进入render函数后类型就会变得不太可控了。同时对外暴露的函数需要returen出去。
+    return {
+      renderConternt,
+    }
+  },
+  render() {
+    // 表现层渲染
+    {this.renderContent()}
+  }
+})
+```
+
 ## TNode渲染
 
 [TNode 介绍](https://github.com/Tencent/tdesign-vue-next/wiki/%E4%B8%A4%E7%A7%8D-renderTNode-%E5%87%BD%E6%95%B0%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F)
