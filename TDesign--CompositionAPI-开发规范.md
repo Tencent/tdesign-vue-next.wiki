@@ -8,12 +8,12 @@
 以 `upload` 组件为例，代码块应该是分层设计的。第一步先进行合理的组件拆分，拆分的原则：
 
 1. 按表现类型拆分出子组件：`upload` 组件存在多种表现类型，因此会衍生出4个子组件：`Dragger`、`ImageCard`、`FlowList`、`SingleFile`
-2. 按不同的逻辑处理拆分出不同的hook与表现层挂钩：`useComponentsStatus`, `useImgPreview`, `useRemove`, `useDragger`, `useActions`。
+2. 按不同的逻辑处理, 内聚出不同的 `hook` 与表现层代码挂钩：`useComponentsStatus`, `useImgPreview`, `useRemove`, `useDragger`, `useActions`。
 
 ### 组件状态管理
 
 1. [双向绑定语法糖，受控，非受控](https://github.com/Tencent/tdesign-vue-next/wiki/TDesign--CompositionAPI-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83#%E5%8F%8C%E5%90%91%E7%BB%91%E5%AE%9A%E8%AF%AD%E6%B3%95%E7%B3%96%E5%8F%97%E6%8E%A7%E9%9D%9E%E5%8F%97%E6%8E%A7)
-2. 一个组件上下文，集中管理组件内置的状态。为什么？散落在各个代码块的内部变量难以维护。这样会很清晰的知道组件的内置状态存在哪些。
+2. 一个组件内置状态的上下文，集中管理组件内置的状态。散落在各个代码块的内部变量难以维护。这样会很清晰的知道组件的内置状态存在哪些。
 
 ### 其他注意事项
 
