@@ -45,6 +45,8 @@ export default defineComponent({
   props,
   setup(props: TdUploadProps) {
     const { classPrefix: prefix, global } = useConfig('upload');
+    const COMPONENT_NAME = usePrefixClass('upload');
+    const { STATUS } = useCommonClassName();
 
     const { files, modelValue } = toRefs(props);
     // `files` 的更新统一使用 `setUploadValue`
@@ -64,16 +66,14 @@ export default defineComponent({
       errorMsg: '',
     });
 
-    // PBEM 中 的prefix
-    const UPLOAD_NAME = computed(() => {
-      return `${prefix.value}-upload`;
-    });
 
     // 逻辑层 `hook` 导出表现层需要的变量, 相关的effect函数。
     const { logicVar, logicHandler } = useLogicHook(props, uploadCtx)
     // 表现层render函数
     const renderContent = () => {
-      <div onClick={logicHandler}>
+      <div class={[COMPONENT_NAME.value, {
+         STATUS.disabled: props.disabled
+       }]} onClick={logicHandler}>
         {logicVar}
       </div>
     }
