@@ -78,7 +78,7 @@ export default defineComponent({
       </div>
     }
 
-    // 避免大量的return变量，进入render函数后类型就会变得不太可控了。同时对外暴露的函数需要returen出去。
+    // 避免大量的 `return` 变量，进入render函数后类型就会变得不太可控了。同时对外暴露的函数需要 `return` 出去。
     return {
       renderConternt,
     }
