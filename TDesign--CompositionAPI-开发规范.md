@@ -78,23 +78,13 @@ export default defineComponent({
       </div>
     }
 
-    // 避免大量的 `return` 变量，进入render函数后类型就会变得不太可控了。同时对外暴露的函数需要 `return` 出去。
-    return {
-      renderConternt,
-    }
-    // 也可以这么写, 就不需要再单独写 `render` 函数了。同时 `setup render` 函数里面也有很完整的类型支持.
+    // 可以直接在setup返回render函数，不需要再单独写 `render` 函数。同时 `setup render` 函数里面也有很完整的类型支持。需要对外暴露的方法可以使用 `ctx.expose`
     return () => {
       return (
         <div>{props.xxx}</div>
       )
     }
   },
-  render() {
-    // 表现层渲染
-    return (
-      {this.renderContent()} 
-    )
-  }
 })
 ```
 
@@ -190,7 +180,7 @@ const [innerVisible, setInnerVisible] = useDefaultValue(
 }
 
 // tsx
-setup(porps) {
-  porps.onChange?.(args)
+setup(props) {
+  props.onChange?.(args)
 }
 ```
