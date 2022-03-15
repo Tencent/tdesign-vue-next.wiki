@@ -82,10 +82,18 @@ export default defineComponent({
     return {
       renderConternt,
     }
+    // 也可以这么写, 就不需要再单独写 `render` 函数了。同时 `setup render` 函数里面也有很完整的类型支持.
+    return () => {
+      return (
+        <div>{props.xxx}</div>
+      )
+    }
   },
   render() {
     // 表现层渲染
-    {this.renderContent()}
+    return (
+      {this.renderContent()} 
+    )
   }
 })
 ```
