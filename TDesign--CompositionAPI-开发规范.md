@@ -81,7 +81,7 @@ export default defineComponent({
     // 可以直接在setup返回render函数，不需要再单独写 `render` 函数。同时 `setup render` 函数里面也有很完整的类型支持。需要对外暴露的方法可以使用 `ctx.expose`
     return () => {
       return (
-        <div>{props.xxx}</div>
+        <div>{renderContent()}</div>
       )
     }
   },
