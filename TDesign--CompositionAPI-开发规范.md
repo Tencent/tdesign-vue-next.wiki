@@ -69,7 +69,8 @@ export default defineComponent({
 
     // 逻辑层 `hook` 导出表现层需要的变量, 相关的effect函数。
     const { logicVar, logicHandler } = useLogicHook(props, uploadCtx)
-    // 表现层render函数
+    
+    // 表现层 `render` 函数, 按模块拆分，避免主 `render` 函数内容过多。
     const renderContent = () => {
       <div class={[COMPONENT_NAME.value, {
          STATUS.disabled: props.disabled
