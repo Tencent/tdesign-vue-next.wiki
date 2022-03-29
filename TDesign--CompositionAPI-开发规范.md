@@ -185,3 +185,17 @@ setup(props) {
   props.onChange?.(args)
 }
 ```
+
+## Provide与inject
+
+* 合理使用 `Provide` 与 `inject`，按需 `provide`，避免 `children` 调用 `$parent` 这类代码.
+* 合理的 `InjectionKey`
+```js
+import { InjectionKey } from 'vue';
+
+const CheckboxGroupInjectionKey: InjectionKey<{
+  name: string;
+  componentProps: string,
+  xxxProvideProps: string,
+}> = Symbol('componentName');
+```
