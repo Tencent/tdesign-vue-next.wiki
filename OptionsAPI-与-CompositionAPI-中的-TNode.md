@@ -43,7 +43,7 @@ const renderTNodeJSX = (instance: ComponentPublicInstance, name: string, options
   return propsNode;
 };
 ```
-### 使用
+### 使用方式
 
 ```js
 import { renderTNodeJSX } from '../utils/render-tnode';
@@ -142,7 +142,7 @@ const useTNodeJSX = () => {
 };
 ```
 
-### 使用
+### 使用方式
 
 ```js
 import { useTNodeJSX } from '../hooks/tnode';
