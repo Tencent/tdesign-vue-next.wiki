@@ -36,7 +36,7 @@ import FlowList from './flow-list';
 import SingleFile from './single-file';
 
 // hooks
-import { useConfig, usePrefixClass, useCommonClassName } from '../config-provider'; // 全局的config配置, classPrefix, commonClass
+import { useConfig, usePrefixClass, useCommonClassName } from '../hooks/useConfig'; // 全局的config配置, classPrefix, commonClass
 import useVModel from '../hooks/useVModel'; // 语法糖与受控处理
 import { useLogicHook } from '../hook'; // 纯逻辑代码的hook，按逻辑区分，方便后续的维护
 
