@@ -7,8 +7,11 @@
 - `watch` 模式下极速热更，单元测试开发时更友好
 - 与 `Jest` 几乎相同的 `API`，极少量的差异
 - `C8` 生成测试覆盖率
-- 很酷的 `GUI`
 - 源码内联测试
+- 很酷的 `GUI`
+
+<img width="1790" alt="image" src="https://user-images.githubusercontent.com/35833812/168253802-be6362ca-d12a-4e41-9842-27f4554f2512.png">
+
 
 更多特性相关详情见[文档](https://cn.vitest.dev/guide/features.html#%E4%BB%A3%E7%A0%81%E6%B5%8B%E8%AF%95%E8%A6%86%E7%9B%96%E7%8E%87)
 
@@ -32,11 +35,14 @@ npm run test:unit
 ## 开发环境
 npm run test:unit-dev
 
-## 单个组件开发环境
+## 开发环境-指定组件
 npm run test:unit-dev button
 
 ## 开发环境gui
 npm run test:unit-gui
+
+## 开发环境gui-指定组件
+npm run test:unit-gui button
 ```
 
 ### 组件快照测试 `snap`
