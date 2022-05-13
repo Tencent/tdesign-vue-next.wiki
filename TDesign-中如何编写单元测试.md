@@ -1,4 +1,6 @@
-# 单元测试构成
+# TDesign 中如何编写单元测试
+
+单元测试为白盒测试，在理解组件内部结构和程序运行过程，进行结构化的测试用例编写。
 
 ## 技术选型
 
@@ -16,10 +18,27 @@
 
 测试脚本分两块，组件单元测试、组件快照测试
 
+```bash
+## 组件单元测试与组件快照测试
+npm run test
+
+## 快照更新
+npm run test:update 
+```
 ### 组件单元测试 `unit`
 
 ```bash
+
 npm run test:unit
+
+## 开发环境
+npm run test:unit-dev
+
+## 单个组件开发环境
+npm run test:unit-dev button
+
+## 开发环境gui
+npm run test:unit-gui
 ```
 
 ### 组件快照测试 `snap`
@@ -30,11 +49,72 @@ npm run test:snap
 
 ## API
 
-API 测试是组件测试最重要的组成部分，分API类型编写单元测试代码。
+API 是组件测试最重要的部分，可以按 API 类型编写单元测试代码。
 
 ### 表现层API
 
+表现层 `API` 通常影响到 `class` 类名与节点是否被渲染。对这两个方面的检测为核心内容。
+
+```js
+it('Props theme:primary', async () => {
+   const fn = vi.fn();
+   cosnt props = { theme: 'primary' }
+   const wrapper = mount({
+     render() {
+       return <Component {...props} ></TTable>;
+     },
+   });
+
+   // 组件 `class` 表现是否符合预期
+   const classes = wrapper.classes();
+   expect(classes).toContain('t-component');
+   expect(classes).toContain('t-component-theme--primary');
+
+   // 组件包含的子组件是否符合预期
+   expect(wrapper.findComponent(CloseIcon).exists()).toBe(false);
+
+   // 节点文字内容测试
+   const header = wrapper.find('t-header');
+   expect(header.exists()).toBe(true);
+   expect(header.text()).toBe('关闭');
+
+   // 生成组件快照，不推荐此时生成快照，程序此时的测试快照与批量的快照测试类型。
+   expect(wrapper.element).toMatchSnapshot();
+
+   // 组件数据状态是否符合预期
+   wrapper.vm[xxx].toEqual(true);
+
+   // 模拟组件动作，如点击后会触发相关状态变化
+   const header = msg.find('t-header').trigger('click');
+   wrapper.vm[xxx].toEqual(false);
+});
+```
+
 ### 事件API
+
+模拟在组件运行过程中，对外暴露的事件是否符合预期，需要模拟组件的各种情况，做到每一个 `API` 都能被覆盖到。
+以下例子是一个最简化的情况，组件实际运行情况要复杂的多。
+
+```js
+import { vi } from 'vitest';
+import { Component } from 'xxx'
+
+it('Events.onClick', async () => {
+   const fn = vi.fn();
+   // 模拟对组件的传参
+   cosnt props = { xx: 'xx' }
+   const wrapper = mount({
+     render() {
+       return <Component {...props} ></TTable>;
+     },
+   });
+   // 触发事件的节点
+   wrapper.find('div').trigger('click');
+   await wrapper.vm.$nextTick();
+   // 判断事件是否被触发
+   expect(fn).toHaveBeenCalled();
+});
+```
 
 ## 组件快照测试
 
