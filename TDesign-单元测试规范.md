@@ -43,6 +43,9 @@ npm run test:unit-gui
 
 ## 开发环境gui-指定组件
 npm run test:unit-gui button
+
+## 生成覆盖率报告
+npm run test:unit-coverage
 ```
 
 ### 组件快照测试 `snap`
