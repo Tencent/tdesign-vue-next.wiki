@@ -123,7 +123,27 @@ it('Events.onClick', async () => {
 });
 ```
 
-## 组件快照测试
+### 插槽和渲染函数测试
+
+```js
+import { vi } from 'vitest';
+import { Component } from 'xxx'
+
+describe('<slot>', () => {
+  it('<icon>', () => {
+    const wrapper = mount(Component, {
+      slots: {
+        icon: '<div class="test-slot"></div>',
+      },
+    });
+    const testSlot = wrapper.find('test-slot');
+    expect(testSlot.exists()).toBe(true);
+  });
+});
+
+```
+
+## 组件快照集成测试
 
 此部分为批量快照生成，在 `ssr` 环境与 `csr` 环境分别对所有 `demo` 生成快照。在代码改动过程中，可以最快的发现对组件结构产生的影响。此模块只能生成组件在 `mounted` 时候的快照，用于覆盖组件的最简化场景，存在一定局限性。这一部分已经由脚本批量处理，无需开发者编写测试用例代码。
 
