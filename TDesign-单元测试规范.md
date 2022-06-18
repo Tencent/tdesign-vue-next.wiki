@@ -203,6 +203,6 @@ function runTest() {
 runTest();
 ```
 
-#### CSR
+### CSR
 
 `csr` 环境的配置比较简单，读取所有 `demo` 的文件，然后渲染即可。
