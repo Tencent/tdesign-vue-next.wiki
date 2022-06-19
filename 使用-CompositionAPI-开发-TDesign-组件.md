@@ -15,15 +15,19 @@
 1. 组件参数状态，[双向绑定语法糖，受控，非受控](https://github.com/Tencent/tdesign-vue-next/wiki/%E4%BD%BF%E7%94%A8-CompositionAPI-%E5%BC%80%E5%8F%91-TDesign-%E7%BB%84%E4%BB%B6#%E5%8F%8C%E5%90%91%E7%BB%91%E5%AE%9A%E8%AF%AD%E6%B3%95%E7%B3%96%E5%8F%97%E6%8E%A7%E9%9D%9E%E5%8F%97%E6%8E%A7)
 2. 一个组件内置状态的上下文，集中管理组件内置的状态。散落在各个代码块的内部变量难以维护。这样会很清晰的知道组件的内置状态存在哪些。这一部分的代码可以通过 `provider` 向子组件注入，也可以使用 `context` 向子组件传递。 
 
-### 其他注意事项
+### 注意事项
 
 1. 类似这种简短计算的代码必要性不是很强
 ```js
 const isSingle = computed(() => props.theme === 'single')
 ```
-2. [组件事件](https://github.com/Tencent/tdesign-vue-next/wiki/TDesign--CompositionAPI-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83#%E7%BB%84%E4%BB%B6%E4%BA%8B%E4%BB%B6)
+2. 组件事件简化，因为 `TD` 的 `API` 在多个框架下使用，会融合一些 `react API` 的设计,在事件方面 `XXX evnt` 通常会伴随一个 `onXXX` 的函数参数,[组件事件](https://github.com/Tencent/tdesign-vue-next/wiki/TDesign--CompositionAPI-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83#%E7%BB%84%E4%BB%B6%E4%BA%8B%E4%BB%B6)
 
-### 代码示例
+3. 在 `options API` 中，`methods` 可以直接暴露出去，不需要 `expose`，而 `setup` 中，需要按需 `expose` 相关函数。
+
+4. 注意逻辑的拆分，不要写长篇代码。做到高内聚，低耦合。
+
+### 组件代码示例
 ```js
 import { defineComponent } from 'vue';
 import { TdUploadProps } from './type'; // 标准的type文件
@@ -80,7 +84,7 @@ export default defineComponent({
     }
 
     // 可以直接在setup返回render函数，不需要再单独写 `render` 函数。同时 `setup render` 函数里面也有很完整的类型支持。需要对外暴露的方法可以使用 `ctx.expose`
-    return (
+    return () => (
       <div>{renderContent()}</div>
     )
   },
@@ -94,7 +98,6 @@ export default defineComponent({
 为 `TNode` 的 `API` 中，需要使用 `useTNodeJSX` 得到渲染函数进行渲染，函数内会处理好 `props` `function props` 与插槽的关系。
 
 ```js
-import { renderTNodeJSX } from '../utils/render-tnode';
 import { useTNodeJSX } from '../hooks/tnode';
 
 defineComponent({
@@ -103,24 +106,19 @@ defineComponent({
     const renderChild = () => {
       return renderTNode('default')
     }
-    return {
-      renderTNode,
-      renderChild
-    }
+    return () => (
+      <div>
+        // 两种写法
+        {renderTNode('TNodeName', options)}
+        {renderChild()}
+      </div>
+    )
   },
-  render() {
-    <div>
-      // 两种写法
-      {this.renderTNode('TNodeName', options)}
-      {renderTNodeJSX(this, 'TNodeName', options)}
-      {this.renderChild()}
-    </div>
-  }
 })
 
 ```
 
-## 组件库配置
+## 组件库配置项
 
 统一使用 `useConfig`, `useConfig` 会导出 `global`, `classPrefix`, `t`。
 
@@ -138,26 +136,36 @@ const classPrefix = usePrefixClass();
 const { SIZE, STATUS } = useCommonClassName()
 ```
 
-`ConfigReceiverMixins` 会被逐渐移除掉。
+`ConfigReceiverMixins` 会被废弃。
 
 ## 双向绑定语法糖，受控，非受控
 
-逐渐放弃使用高阶函数 `mapProps`。实现 `v-model` 使用 `useVModel`, 实现 `v-model:xx` 使用 `useDefaultValue`
+逐渐放弃使用高阶函数 `mapProps`。实现 `v-model` 使用 `useVModel`, 实现 `v-model:xx` 使用 `useDefaultValue`。这两个 `hook` 在内部会处理好受控与非受控，组件内部使用暴露出来的值即可，同时对外的参数更新也需要使用暴露出的函数进行更新。
 
+### useVModel
+
+用于实现主参数的双向绑定 `v-model`，受控与非受控 
 
 ```js
-// 用于实现 v-model
+import useVModel from '../hooks/useVModel';
+
 const { value, modelValue } = toRefs(props)
-const [innerValue, setInnerValue] = useDefaultValue(
+const [innerValue, setInnerValue] = useVModel(
   value,
   modelValue,
   props.defaultValue,
   props.onChange,
+  'propsName' // 可选参数，用于类似 `files` 这种别名主双向绑定参数的处理
 );
 ```
 
+### useDefaultValue
+
+用于实现辅助参数的双向绑定`v-model:visible`，受控与非受控
+
 ```js
-// 用于实现 v-model:visible
+import useDefaultValue from '../hooks/useDefaultValue';
+
 const { visible } = toRefs(props)
 const [innerVisible, setInnerVisible] = useDefaultValue(
   visible,
@@ -167,10 +175,9 @@ const [innerVisible, setInnerVisible] = useDefaultValue(
 );
 ```
 
-
 ## 组件事件
 
-在 `TDesign vue` 中事件都会存在 `onXXX` 的 `props` 函数，可以通过 `props.onXXX` 的方法进行处理。
+在 `TDesign vue` 中事件都会存在 `onXXX` 的 `props` 函数，可以通过 `props.onXXX` 的方法进行处理。对于 `props` 中定义了的事件不需要再调用 `emit('xxx')`.
 
 ```js
 // props
@@ -186,8 +193,9 @@ setup(props) {
 
 ## Provide与inject
 
-* 合理使用 `Provide` 与 `inject`，按需 `provide`，避免 `children` 调用 `$parent` 这类代码.
-* 合理的 `InjectionKey`
+1. 合理使用 `Provide` 与 `inject`，按需 `provide`，避免 `children` 调用 `$parent` 这类代码.
+2. 合理的 `InjectionKey`，需要注意 `InjectionKey` 的导出位置，避免循环引用。
+
 ```js
 import { InjectionKey } from 'vue';
 
