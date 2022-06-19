@@ -32,6 +32,7 @@ const isSingle = computed(() => props.theme === 'single')
 import { defineComponent } from 'vue';
 import { TdUploadProps } from './type'; // 标准的type文件
 import props from './props'; // 标准的props文件
+import { xxx } from './interface' // 如果需要自定义一些 `interface`, 则统一放到 `interface` 文件当中
 
 // 子组件
 import Dragger from './dragger';
@@ -42,7 +43,7 @@ import SingleFile from './single-file';
 // hooks
 import { useConfig, usePrefixClass, useCommonClassName } from '../hooks/useConfig'; // 全局的config配置, classPrefix, commonClass
 import useVModel from '../hooks/useVModel'; // 语法糖与受控处理
-import { useLogicHook } from '../hook'; // 纯逻辑代码的hook，按逻辑区分，方便后续的维护
+import { useLogicHook } from './hook'; // 纯逻辑代码的组件内部hook，按逻辑区分，方便后续的维护
 
 export default defineComponent({
   name: "TUpload",
