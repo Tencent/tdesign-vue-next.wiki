@@ -5,6 +5,7 @@
 每个贡献者的代码风格都是不同的，在认同 `CompositionAPI` 理念的情况下。我们希望能够有较为标准的代码组织结构。让整体的代码保持一个大概的代码块风格，组件的维护会更加清晰，避免代码的堆积。
 
 ### 合理的拆分
+
 以 `upload` 组件为例，代码块应该是分层设计的。第一步先进行合理的组件拆分，拆分的原则：
 
 1. 按表现类型拆分出子组件：`upload` 组件存在多种表现类型，因此会衍生出4个子组件：`Dragger`、`ImageCard`、`FlowList`、`SingleFile`
@@ -13,21 +14,24 @@
 ### 组件状态管理
 
 1. 组件参数状态，[双向绑定语法糖，受控，非受控](https://github.com/Tencent/tdesign-vue-next/wiki/%E4%BD%BF%E7%94%A8-CompositionAPI-%E5%BC%80%E5%8F%91-TDesign-%E7%BB%84%E4%BB%B6#%E5%8F%8C%E5%90%91%E7%BB%91%E5%AE%9A%E8%AF%AD%E6%B3%95%E7%B3%96%E5%8F%97%E6%8E%A7%E9%9D%9E%E5%8F%97%E6%8E%A7)
-2. 一个组件内置状态的上下文，集中管理组件内置的状态。散落在各个代码块的内部变量难以维护。这样会很清晰的知道组件的内置状态存在哪些。这一部分的代码可以通过 `provider` 向子组件注入，也可以使用 `context` 向子组件传递。 
+2. 一个组件内置状态的上下文，集中管理组件内置的状态。散落在各个代码块的内部变量难以维护。这样会很清晰的知道组件的内置状态存在哪些。这一部分的代码可以通过 `provider` 向子组件注入，也可以使用 `context` 向子组件传递。
 
 ### 注意事项
 
-1. 类似这种简短计算的代码必要性不是很强
+- 类似这种简短计算的代码必要性不是很强
+
 ```js
 const isSingle = computed(() => props.theme === 'single')
 ```
-2. 组件事件简化，因为 `TD` 的 `API` 在多个框架下使用，会融合一些 `react API` 的设计,在事件方面 `XXX evnt` 通常会伴随一个 `onXXX` 的函数参数,[组件事件](https://github.com/Tencent/tdesign-vue-next/wiki/TDesign--CompositionAPI-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83#%E7%BB%84%E4%BB%B6%E4%BA%8B%E4%BB%B6)
 
-3. 在 `options API` 中，`methods` 可以直接暴露出去，不需要 `expose`，而 `setup` 中，需要按需 `expose` 相关函数。
+- 组件事件简化，因为 `TD` 的 `API` 在多个框架下使用，会融合一些 `react API` 的设计,在事件方面 `XXX evnt` 通常会伴随一个 `onXXX` 的函数参数,[组件事件](https://github.com/Tencent/tdesign-vue-next/wiki/TDesign--CompositionAPI-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83#%E7%BB%84%E4%BB%B6%E4%BA%8B%E4%BB%B6)
 
-4. 注意逻辑的拆分，不要写长篇代码。做到高内聚，低耦合。
+- 在 `options API` 中，`methods` 可以直接暴露出去，不需要 `expose`，而 `setup` 中，需要按需 `expose` 相关函数。
+
+- 注意逻辑的拆分，不要写长篇代码。做到高内聚，低耦合。
 
 ### 组件代码示例
+
 ```js
 import { defineComponent } from 'vue';
 import { TdUploadProps } from './type'; // 标准的type文件
@@ -132,7 +136,8 @@ const COMPONENT_NAME = usePrefixClass('componentName');
 const classPrefix = usePrefixClass();
 ```
 
-`commonclass` 集合了一些公用的 `class`。分为 `SIZE` 和 `STATUS`。
+`commonClass` 集合了一些公用的 `class`。分为 `SIZE` 和 `STATUS`。
+
 ```js
 const { SIZE, STATUS } = useCommonClassName()
 ```
@@ -145,7 +150,7 @@ const { SIZE, STATUS } = useCommonClassName()
 
 ### useVModel
 
-用于实现主参数的双向绑定 `v-model`，受控与非受控 
+用于实现主参数的双向绑定 `v-model`，受控与非受控
 
 ```js
 import useVModel from '../hooks/useVModel';
