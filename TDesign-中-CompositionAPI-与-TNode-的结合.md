@@ -4,7 +4,7 @@
 
 ## renderTNodeJSX
 
-该函数在 `optionsAPI` 中使用，与组件相关的上下文会存在于 `this` 对象。函数参数需要传入 `this`，破坏代码的优雅性。
+该函数在 `optionsAPI` 中使用，与组件相关的上下文会存在于 `this` 对象，函数参数需要传入 `this`, `TNode name` 和拓展参数。
 
 渲染逻辑优先级 `function props` >  `(string | number | boolean) props` > `slots`
 
