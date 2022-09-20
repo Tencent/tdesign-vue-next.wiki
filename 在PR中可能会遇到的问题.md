@@ -56,7 +56,7 @@
 
 - fix(Compoennt): xxxx ([issue #1598](https://github.com/Tencent/tdesign-vue-next/issues/1598))
 
-提交类型为 `build`, `ci`, `fix`, `feat`, `docs`, `pref`, `refactor`, `style`, `test`, `chore` 其中之一
-作用域：一般为组件名，遵循 `CamleCase` 规范
-更新日志信息：尽量描述清楚您解决的问题，
-关联issue：需要加上相关联的 `issue`，具体格式如上
+- 提交类型为 `build`, `ci`, `fix`, `feat`, `docs`, `pref`, `refactor`, `style`, `test`, `chore` 其中之一
+- 作用域：一般为组件名，遵循 `CamleCase` 规范
+- 更新日志信息：尽量描述清楚您解决的问题，
+- 关联issue：需要加上相关联的 `issue`，具体格式如上
