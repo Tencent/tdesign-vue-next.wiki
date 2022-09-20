@@ -46,7 +46,7 @@
 - 查看报错列表，自查 `PR` 中是否存在报错中的单词拼写问题。忽略关键词配置与忽略文件配置可以写到 [typos-config](https://github.com/Tencent/tdesign-vue-next/blob/develop/.github/workflows/typos-config.toml)
 - 来源于 `action` 依赖升级后加入的新规则，可等待仓库管理员处理，
 
-## PR 中有对 API 的更改
+## PR 中有 API 的更改
 
 因为 `TD` 是多个框架共用一套 `API`, 在您更改 `API` 之前，请走 `API` 贡献流程 https://github.com/TDesignOteam/tdesign-api。这或许有些麻烦，但是对于我们的维护工作意义重大。
 
