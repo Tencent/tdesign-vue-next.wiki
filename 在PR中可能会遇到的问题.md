@@ -48,7 +48,7 @@
 
 ## PR 中有 API 的更改
 
-因为 `TD` 是多个框架共用一套 `API`, 在您更改 `API` 之前，请走 `API` 贡献流程 https://github.com/TDesignOteam/tdesign-api。这或许有些麻烦，但是对于我们的维护工作意义重大。
+因为 `TD` 是多个框架共用一套 `API`, 在您更改 `API` 之前，请走 `API` 贡献流程 https://github.com/TDesignOteam/tdesign-api 这或许有些麻烦，但是对于我们的维护工作意义重大。
 
 ## PR 中的 ChangeLog
 
